@@ -46,11 +46,14 @@ Under indexers:
   add Btn
   get key from:
   https://broadcasthe.net/user.php?action=edit&userid=1530085#section5.editprofile
-  set retention to 4
+  set retention to 4 (Even though sonar deleting seems broken)
 
 Under download clients:
    add qBitorrent   
-   uncheck "Remove completed"
+   uncheck "Remove completed" 
+   After adding, the go back into qbit: (Otherwise sonar wont let it add wtf)
+      tools->options->BitTorrent
+      Check "When total seeding time reaches" 5760
 
 Under General:
    Uncheck "Send Anonymous Usage Data"
