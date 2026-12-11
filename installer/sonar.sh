@@ -58,6 +58,8 @@ Under Series:
    Set Quality to Gameshow
    Set Type to daily/date
    Uncheck "Use Season folder"
+   Set "Series Monitoring" to "Recent Episodes"
+   
 
 
 
