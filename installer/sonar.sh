@@ -15,9 +15,15 @@ echo "username=tljohnsn
 password=" | sudo tee /etc/smbcredentials
 chmod 600 /etc/smbcredentials
 mkdir -p /safemount/shows
+mkdir -p /safemount/torrent
+pvresize /dev/sda3
+lvcreate vg2 -L 10G -n tv
+mkfs.ext4 -L tv /dev/vg2/tv
+echo "LABEL=tv /safemount/torrent ext4 nofail 1 1" | sudo tee -a /etc/fstab
 systemctl daemon-reload
 sudo systemctl restart remote-fs.target
 mount -a
+chown trentj:trentj /safemount/torrent/.
 systemctl status safemount-shows.mount
 
 echo "nohup sudo su -c qbittorrent-nox -  trentj </dev/null >/dev/null 2>/dev/null &" | sudo tee -a /etc/rc.local
@@ -59,8 +65,3 @@ Under Series:
    Set Type to daily/date
    Uncheck "Use Season folder"
    Set "Series Monitoring" to "Recent Episodes"
-   
-
-
-
-
