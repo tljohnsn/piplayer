@@ -34,6 +34,11 @@ curl -o install-sonarr.sh https://raw.githubusercontent.com/Sonarr/Sonarr/develo
 sudo bash ./install-sonarr.sh
 run as trentj:trentj
 
+mkdir /safemount/torrent/Downloads
+ln -s /safemount/torrent/Downloads Downloads
+mkdir /safemount/torrent/Shows
+cd /safemount/shows
+ln -s /safemount/torrent/Shows Shows
 
 Under media manegement:
    check "Unmonitor Deleted Episodes"
@@ -50,7 +55,7 @@ Under indexers:
 
 Under download clients:
    add qBitorrent   
-   uncheck "Remove completed" 
+   uncheck "Remove completed" (2026-12-12 Test with this checked
    After adding, the go back into qbit: (Otherwise sonar wont let it add wtf)
       tools->options->BitTorrent
       Check "When total seeding time reaches" 5760
